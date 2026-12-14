@@ -1,0 +1,67 @@
+train_dataset:
+  dataset:
+    name: processed-paired
+    args:
+      root_path: ./data/processed_yunnan_trainval196_20260707_single_teacher_top80_seed2039_epf
+      dataset: MuralDH
+      split: train_pseudo
+      cache: none
+      split_key: train_pseudo
+  wrapper:
+    name: train
+    args:
+      inp_size: 1008
+      augment: true
+  batch_size: 1
+val_dataset:
+  dataset:
+    name: processed-paired
+    args:
+      root_path: ./data/processed_yunnan_trainval196_20260707_single_teacher_top80_seed2039_epf
+      dataset: MuralDH
+      split: val
+      cache: none
+      split_key: val
+  wrapper:
+    name: val
+    args:
+      inp_size: 1008
+  batch_size: 1
+test_dataset:
+  dataset:
+    name: processed-paired
+    args:
+      root_path: ./data/processed_yunnan_trainval196_20260707_single_teacher_top80_seed2039_epf
+      dataset: MuralDH
+      split: test
+      cache: none
+      split_key: test
+  wrapper:
+    name: val
+    args:
+      inp_size: 1008
+  batch_size: 1
+eval_type: kvasir
+sam_checkpoint: save/artefact_pretrain_seed2039/model_epoch_best.pth
+model:
+  name: sam
+  args:
+    inp_size: 1008
+    loss: iou
+    encoder_mode:
+      name: sam3
+      prompt_embed_dim: 256
+      patch_size: 14
+      embed_dim: 1024
+optimizer:
+  name: adamw
+  args:
+    lr: 0.0001
+lr_min: 1.0e-07
+epoch_max: 15
+epoch_val: 1
+epoch_save: 1
+experiment_name: yunnan_trainval196_20260707_pra_mural_top80_epf_seed2039
+save_path: save/yunnan_trainval196_20260707_pra_mural_top80_epf_seed2039
+log_path: logs/yunnan_trainval196_20260707_pra_mural_top80_epf_seed2039
+seed: 2039

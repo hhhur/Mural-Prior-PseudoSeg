@@ -1,0 +1,5 @@
+-r legacy_code/requirements.txt
+PyYAML
+Pillow
+numpy
+

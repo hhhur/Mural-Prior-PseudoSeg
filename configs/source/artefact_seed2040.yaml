@@ -1,0 +1,63 @@
+train_dataset:
+  dataset:
+    name: processed-paired
+    args:
+      root_path: ./data/processed_mural_damage_v1_seed2040
+      dataset: ARTeFACT
+      split: train
+      cache: none
+      split_key: train
+  wrapper:
+    name: train
+    args:
+      inp_size: 1008
+      augment: true
+  batch_size: 1
+val_dataset:
+  dataset:
+    name: processed-paired
+    args:
+      root_path: ./data/processed_mural_damage_v1_seed2040
+      dataset: ARTeFACT
+      split: val
+      cache: none
+      split_key: val
+  wrapper:
+    name: val
+    args:
+      inp_size: 1008
+  batch_size: 1
+test_dataset:
+  dataset:
+    name: processed-paired
+    args:
+      root_path: ./data/processed_mural_damage_v1_seed2040
+      dataset: ARTeFACT
+      split: test
+      cache: none
+      split_key: test
+  wrapper:
+    name: val
+    args:
+      inp_size: 1008
+  batch_size: 1
+eval_type: kvasir
+sam_checkpoint: ./checkpoints/sam3.pt
+model:
+  name: sam
+  args:
+    inp_size: 1008
+    loss: iou
+    encoder_mode:
+      name: sam3
+      prompt_embed_dim: 256
+      patch_size: 14
+      embed_dim: 1024
+optimizer:
+  name: adamw
+  args:
+    lr: 0.0001
+lr_min: 1.0e-07
+epoch_max: 15
+epoch_val: 1
+epoch_save: 1

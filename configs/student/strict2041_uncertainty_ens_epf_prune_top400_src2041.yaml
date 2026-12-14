@@ -1,0 +1,89 @@
+train_dataset:
+  dataset:
+    name: processed-paired
+    args:
+      root_path: ./data/processed_mural_damage_v1_seed2041_strict_uncertainty_ens_epf_prune_top400_20260622
+      dataset: MuralDH
+      split: train_pseudo
+      cache: none
+      split_key: train_pseudo
+  wrapper:
+    name: train
+    args:
+      inp_size: 1008
+      augment: true
+  batch_size: 1
+val_dataset:
+  dataset:
+    name: processed-paired
+    args:
+      root_path: ./data/processed_mural_damage_v1_seed2041_strict_uncertainty_ens_epf_prune_top400_20260622
+      dataset: MuralDH
+      split: val
+      cache: none
+      split_key: val
+  wrapper:
+    name: val
+    args:
+      inp_size: 1008
+  batch_size: 1
+test_dataset:
+  dataset:
+    name: processed-paired
+    args:
+      root_path: ./data/processed_mural_damage_v1_seed2041_strict_uncertainty_ens_epf_prune_top400_20260622
+      dataset: MuralDH
+      split: test
+      cache: none
+      split_key: test
+  wrapper:
+    name: val
+    args:
+      inp_size: 1008
+  batch_size: 1
+eval_type: kvasir
+sam_checkpoint: save/artefact_pretrain_seed2041/model_epoch_best.pth
+model:
+  name: sam
+  args:
+    inp_size: 1008
+    loss: iou
+    encoder_mode:
+      name: sam3
+      prompt_embed_dim: 256
+      patch_size: 14
+      embed_dim: 1024
+    expert_prior:
+      high_res_detail_refine:
+        enabled: true
+        channels: 24
+        use_edge: true
+        init_alpha: 0.05
+        max_alpha: 0.5
+        detach_coarse: false
+      boundary_loss:
+        enabled: true
+        radius: 2
+        weight: 0.08
+      aux_multiscale_supervision:
+        enabled: true
+        channels:
+        - 32
+        - 64
+        weights:
+        - 0.05
+        - 0.03
+optimizer:
+  name: adamw
+  args:
+    lr: 0.0001
+lr_min: 1.0e-07
+epoch_max: 15
+epoch_val: 1
+epoch_save: 1
+experiment_note: 'Strict 10% budget EPF final model: EPF applied to pseudo masks generated
+  from fixed seed2041 split teachers.'
+seed: 2041
+experiment_name: strict2041_uncertainty_ens_epf_prune_top400_src2041
+save_path: save/strict2041_uncertainty_ens_epf_prune_top400_src2041
+log_path: logs/strict2041_uncertainty_ens_epf_prune_top400_src2041
